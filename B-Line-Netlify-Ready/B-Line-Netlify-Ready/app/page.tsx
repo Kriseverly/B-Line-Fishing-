@@ -8,7 +8,6 @@ const trips = [
   { tag: "MOST POPULAR", title: "Catalina Island", meta: "3/4 day or full day · 6 guests", options: [{ label: "3/4 Day · Up to 8 hours", price: "$3,250", value: "Catalina Island — 3/4 Day" }, { label: "Full Day · Up to 10 hours", price: "$3,750", value: "Catalina Island — Full Day" }], image: "/images/catalina-user.jpeg", text: "Target yellowtail, white seabass, calico bass, and other local species across Catalina's coves, kelp lines, and rocky structure." },
   { tag: "LONG RANGE", title: "San Clemente Island", meta: "Up to 10 hours · 6 guests", options: [{ label: "Up to 10 hours", price: "$5,500", value: "San Clemente Island" }], image: "/images/san-clemente-island.jpg", text: "Make the long run to rugged San Clemente for serious island fishing when weather, access, and conditions allow." },
   { tag: "PELAGIC", title: "Offshore Banks", meta: "Up to 12 hours · 6 guests", options: [{ label: "Up to 12 hours", price: "$5,000", value: "Offshore Banks" }], image: "/images/offshore-bluefin.jpeg", text: "A high-energy hunt for bluefin, dorado, and kelp-paddy fish across the Southern California offshore grounds." },
-  { tag: "LOCAL COAST", title: "Kelp & Reef Fishing", meta: "4–6 hours · Up to 6 guests", options: [{ label: "4–6 hours", price: "$2,000", value: "Kelp & Reef Fishing" }], image: "/images/solstice-underway.jpeg", text: "Fish the kelp edges and rocky reefs along the local coast aboard Solstice. The captain picks the stops to suit the conditions and your group." },
 ];
 
 const species = ["BLUEFIN TUNA", "YELLOWTAIL", "DORADO", "CALICO BASS", "BONITO", "ROCKFISH"];
@@ -43,7 +42,7 @@ export default function Home() {
         <div className="hero-stats shell">
           <div><strong>37′</strong><span>EDGEWATER</span></div>
           <div><strong>6</strong><span>GUESTS MAX</span></div>
-          <div><strong>{trips.length}</strong><span>FISHING ROUTES</span></div>
+          <div><strong>3</strong><span>TRIP STYLES</span></div>
           <div className="status"><i/> NOW BOOKING<br/><small>CONTACT FOR AVAILABILITY</small></div>
         </div>
       </section>
