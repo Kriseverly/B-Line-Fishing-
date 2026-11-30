@@ -38,7 +38,7 @@ Update the URL in these four places, then redeploy:
 
 ## Booking email activation
 
-The booking form posts to FormSubmit, which emails `bradysmith9@icloud.com`.
+The booking form posts to FormSubmit, which emails `blinecharters.com@gmail.com`.
 The first real submission triggers a one-time activation email. Open it and
 approve it once. After that, booking requests arrive by email automatically.
 Send a test booking right after the first deploy so this is done before any

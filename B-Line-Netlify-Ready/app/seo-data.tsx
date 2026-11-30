@@ -4,12 +4,12 @@
 export const SITE = {
   name: "B-Line Fishing Charters",
   legalName: "B-Line Fishing Charters",
-  url: "https://bradys-charters-hb.netlify.app",
+  url: "https://blinecharters.com",
   description:
     "Private Southern California sportfishing, spearfishing, Avalon shuttle, and coastal cruise charters aboard Solstice, a 37' EdgeWater departing from Huntington Harbour. Catalina Island, San Clemente Island, and the offshore banks.",
   telephone: "+1-714-620-5933",
   telephoneDisplay: "714-620-5933",
-  email: "bradysmith9@icloud.com",
+  email: "blinecharters.com@gmail.com",
   boat: "Solstice — 37' EdgeWater",
   port: "Huntington Harbour, Huntington Beach, California",
   ogImage: "/images/og-image.jpg",
@@ -38,9 +38,6 @@ export const SITE = {
   ],
 };
 
-// Pricing is intentionally omitted: the live site quotes trips directly rather
-// than publishing rates. Add a `price` field here only if a rate is also shown
-// on the page, so the structured data never contradicts the site.
 export const TRIPS = [
   {
     name: "Catalina Island Fishing Charter",
@@ -87,42 +84,22 @@ export const TRIPS = [
 ];
 
 export const FAQS = [
-  {
-    q: "Where do B-Line Fishing Charters depart from?",
-    a: "All trips depart from Huntington Harbour in Huntington Beach, California, aboard Solstice, a 37' EdgeWater. We run throughout Southern California, including Catalina Island, Avalon, San Clemente Island, and the offshore banks.",
-  },
-  {
-    q: "How many people can come on the boat?",
-    a: "Every charter is private for your group of up to six guests. You get the entire boat and a trip planned around your goals.",
-  },
-  {
-    q: "What kind of boat is Solstice?",
-    a: "Solstice is a 37-foot EdgeWater center console built for serious water — triple outboards, a full tower, and open fishing room from bow to stern, with speed and range for offshore missions.",
-  },
-  {
-    q: "What fish can we catch?",
-    a: "Depending on season and conditions, targets include yellowtail, white seabass, calico bass, bonito, rockfish, and offshore bluefin tuna, yellowfin tuna, and dorado.",
-  },
-  {
-    q: "Do you offer spearfishing trips?",
-    a: "Yes. We run private spearfishing expeditions for beginners, families, and experienced freedivers — kelp & reef, bluewater, and custom dive support. Divers bring personal gear and must hold all required licenses.",
-  },
-  {
-    q: "Do you run Avalon shuttles and boat days?",
-    a: "Yes. B-Line runs private Avalon round trips, one-way drop-offs and pickups, Catalina boat days, island bar hops, Newport dinner cruises, and Laguna cove cruises from Huntington Harbour.",
-  },
-  {
-    q: "Are beginners and families welcome?",
-    a: "Absolutely. We plan around the season, weather, and your group's experience level — from a family's first island trip to a long-range offshore mission.",
-  },
-  {
-    q: "How much does a charter cost?",
-    a: "Pricing depends on the trip, hours, and route, and is quoted directly. Submit a request through the booking form or call 714-620-5933. Fishing licenses, gratuity, and optional fish processing are not included.",
-  },
-  {
-    q: "How do I book a trip?",
-    a: "Submit a request through the booking form on our website or call 714-620-5933. No payment is taken up front — your date is only booked after B-Line confirms availability with you.",
-  },
+  { q: "How many guests can come?", a: "B-Line carries private groups of up to six passengers. Your confirmation will list the approved guest count for your trip." },
+  { q: "Are beginners and families welcome?", a: "Yes. Fishing and spearfishing plans can be adjusted around your group's experience, comfort, and ability. Tell us about everyone's experience when you request a date." },
+  { q: "What is included?", a: "Starting prices cover your private group of up to six, the captain, and normal route fuel. We confirm your final total before any deposit. Ask before assuming tackle, dive equipment, meals, fish processing, dockage, or shore expenses are covered." },
+  { q: "Do I need a fishing license?", a: "Guests are responsible for carrying all licenses and validations required for the planned activity and location. B-Line will tell you what to verify before departure." },
+  { q: "What should I bring?", a: "Bring layered clothing, sun protection, food and drinks, non-marking shoes, and any personal medication. Pack light and use soft-sided bags when possible." },
+  { q: "What happens if the weather is bad?", a: "The captain makes the final call on route and safety. A trip may be adjusted, rescheduled, or canceled when conditions are not appropriate." },
+  { q: "Can we bring alcohol?", a: "Ask when booking. Any alcohol must comply with the confirmed trip rules and applicable law. Unsafe behavior can end the trip early." },
+  { q: "Can we request a specific crew member?", a: "You can request one, but deckhand assignments vary by trip and are not guaranteed." },
+];
+
+export const SPEAR_FAQS = [
+  { q: "Can beginners come?", a: "Yes. Tell us who is new when booking so we can plan around the least-experienced diver and select appropriate water." },
+  { q: "Can family members snorkel?", a: "Yes, when conditions and the selected location are suitable. Add everyone's swimming and ocean experience to your request." },
+  { q: "Is dive gear provided?", a: "Plan to bring personal, properly fitted dive and spearfishing gear. Contact us before booking if your group needs help arranging equipment." },
+  { q: "Where will we dive?", a: "Possible areas include local coastal water, Catalina, and offshore grounds. The final destination depends on the trip selected and current conditions." },
+  { q: "Is a specific fish guaranteed?", a: "No. Spearfishing is condition- and season-dependent, and wildlife is never guaranteed. We focus on giving your group the best safe opportunity available." },
 ];
 
 type Json = Record<string, unknown>;
@@ -151,7 +128,7 @@ export function BusinessJsonLd() {
         telephone: SITE.telephone,
         email: SITE.email,
         image: `${SITE.url}${SITE.ogImage}`,
-        logo: `${SITE.url}/images/icon-512.png`,
+        logo: `${SITE.url}/bline-logo.png`,
         priceRange: "$$$",
         slogan: "Go farther. Fish harder.",
         knowsAbout: [
@@ -238,6 +215,19 @@ export function FaqJsonLd() {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: FAQS.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+  return <JsonLd data={data} />;
+}
+
+export function SpearFaqJsonLd() {
+  const data: Json = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: SPEAR_FAQS.map((f) => ({
       "@type": "Question",
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },

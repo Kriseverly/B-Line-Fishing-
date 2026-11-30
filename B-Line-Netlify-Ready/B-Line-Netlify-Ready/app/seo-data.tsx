@@ -9,7 +9,7 @@ export const SITE = {
     "Private Southern California sportfishing, spearfishing, Avalon shuttle, and coastal cruise charters aboard Solstice, a 37' EdgeWater departing from Huntington Harbour. Catalina Island, San Clemente Island, and the offshore banks.",
   telephone: "+1-714-620-5933",
   telephoneDisplay: "714-620-5933",
-  email: "bradysmith9@icloud.com",
+  email: "blinecharters.com@gmail.com",
   boat: "Solstice — 37' EdgeWater",
   port: "Huntington Harbour, Huntington Beach, California",
   ogImage: "/images/og-image.jpg",
@@ -38,9 +38,6 @@ export const SITE = {
   ],
 };
 
-// Pricing is intentionally omitted: the live site quotes trips directly rather
-// than publishing rates. Add a `price` field here only if a rate is also shown
-// on the page, so the structured data never contradicts the site.
 export const TRIPS = [
   {
     name: "Catalina Island Fishing Charter",
@@ -89,7 +86,7 @@ export const TRIPS = [
 export const FAQS = [
   { q: "How many guests can come?", a: "B-Line carries private groups of up to six passengers. Your confirmation will list the approved guest count for your trip." },
   { q: "Are beginners and families welcome?", a: "Yes. Fishing and spearfishing plans can be adjusted around your group's experience, comfort, and ability. Tell us about everyone's experience when you request a date." },
-  { q: "What is included?", a: "Your confirmation will spell out the boat, crew, timing, route, and any trip-specific gear or supplies included. Ask before assuming tackle, dive equipment, meals, fish processing, dockage, or shore expenses are covered." },
+  { q: "What is included?", a: "Starting prices cover your private group of up to six, the captain, and normal route fuel. We confirm your final total before any deposit. Ask before assuming tackle, dive equipment, meals, fish processing, dockage, or shore expenses are covered." },
   { q: "Do I need a fishing license?", a: "Guests are responsible for carrying all licenses and validations required for the planned activity and location. B-Line will tell you what to verify before departure." },
   { q: "What should I bring?", a: "Bring layered clothing, sun protection, food and drinks, non-marking shoes, and any personal medication. Pack light and use soft-sided bags when possible." },
   { q: "What happens if the weather is bad?", a: "The captain makes the final call on route and safety. A trip may be adjusted, rescheduled, or canceled when conditions are not appropriate." },
@@ -131,7 +128,7 @@ export function BusinessJsonLd() {
         telephone: SITE.telephone,
         email: SITE.email,
         image: `${SITE.url}${SITE.ogImage}`,
-        logo: `${SITE.url}/images/icon-512.png`,
+        logo: `${SITE.url}/bline-logo.png`,
         priceRange: "$$$",
         slogan: "Go farther. Fish harder.",
         knowsAbout: [

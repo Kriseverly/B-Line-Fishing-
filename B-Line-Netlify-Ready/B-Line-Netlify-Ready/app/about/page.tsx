@@ -1,28 +1,18 @@
 import Link from "next/link";
 import { BreadcrumbsJsonLd } from "../seo-data";
-import CrewGrid, { type CrewMember } from "../crew-feedback";
 
 export const metadata = {
   alternates: { canonical: "/about" },
   openGraph: { url: "/about" },
   title: "About",
-  description: "Learn about the B-Line Fishing Charters experience aboard Solstice from Huntington Harbour, and meet the captain and crew.",
+  description: "Learn about the B-Line Fishing Charters experience aboard Solstice from Huntington Harbour, and meet Captain Brady Smith.",
 };
-
-const crew: CrewMember[] = [
-  { role: "POSSIBLE DECKHAND · ALLEGEDLY", name: "AUSTIN HARGIS", bio: "If anything mysteriously breaks, Austin and Jordan were probably standing nearby. Austin says Jordan did it and insists he was “just checking the bilge.”" },
-  { role: "POSSIBLE DECKHAND", name: "RYAN PATTERSON", bio: "Lookout, fish spotter, and enthusiastic pointer." },
-  { role: "POSSIBLE DECKHAND", name: "BRIAN RODNEY", bio: "Guardian of the deck and teller of suspiciously tall tales." },
-  { role: "POSSIBLE DECKHAND · ALLEGEDLY", name: "JORDAN WILSON", bio: "If anything mysteriously breaks, Austin and Jordan were probably standing nearby. Jordan will already be pointing at Austin while protecting the voyage playlist." },
-  { role: "POSSIBLE DECKHAND", name: "JAKOB DAVIS", bio: "Line wrangler and unofficial snack inspector." },
-  { role: "POSSIBLE DECKHAND", name: "JAKE LUX", bio: "Anchor hoister and acting officer of morale." },
-];
 
 export default function AboutPage() {
   return (
     <main className="subpage">
       <nav className="subnav shell">
-        <Link className="brand" href="/"><span>B-LINE<br/><b>FISHING CHARTERS</b></span></Link>
+        <Link className="brand brand-logo" href="/"><img src="/bline-logo.png" alt="B-Line Charters" /></Link>
         <div>
           <Link href="/">Home</Link>
           <Link href="/spearfishing">Spearfishing</Link>
@@ -55,22 +45,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="crew-section">
-        <div className="shell">
-          <div className="crew-heading">
-            <p className="eyebrow">THE CREW</p>
-            <h2>MEET THE<br/><em>SCALLYWAGS.</em></h2>
-            <p>Every proper voyage needs a captain, a crew, and at least one person confidently pointing at something in the distance. Crew assignments vary by trip, but these are the likely suspects.</p>
-          </div>
-          <article className="captain-card">
-            <span className="crew-icon" aria-hidden="true">⚓</span>
-            <small>CAPTAIN OF SOLSTICE</small>
-            <h3>BRADY SMITH</h3>
-            <p>Captain Brady commands Solstice with complete confidence that every bird on the horizon is sitting on fish. Part captain, part treasure hunter, and self-appointed Jack Sparrow of Huntington Harbour, he promises nobody will walk the plank&mdash;unless they bring bananas aboard.</p>
-            <b>THE CAPTAIN</b>
-          </article>
-          <CrewGrid crew={crew} />
-        </div>
+      <section className="captain-profile shell">
+        <div className="captain-photo"><img src="/images/solstice-underway.jpeg" alt="Solstice, B-Line Charters' 37-foot EdgeWater, underway in Huntington Harbour"/></div>
+        <div className="captain-copy"><p className="eyebrow dark">CAPTAIN OF SOLSTICE</p><h2>LED FROM<br/><em>SOLSTICE.</em></h2><h3>CAPTAIN BRADY SMITH</h3><p>Captain Brady Smith leads B-Line trips aboard <em>Solstice</em>, a 37-foot EdgeWater operating from Huntington Harbour. B-Line’s summer 2027 fishing program is built around private local kelp and reef trips, Catalina and San Clemente Island runs, offshore-bank trips, and planned spearfishing support.</p><p>Brady works with each group to shape the day around conditions, experience level, and the trip’s targets. He keeps the plan practical, the communication clear, and the binoculars close when the birds start working.</p></div>
       </section>
 
       <section className="reviews-section shell">
@@ -82,7 +59,7 @@ export default function AboutPage() {
           <span aria-hidden="true">★ ★ ★ ★ ★</span>
           <h3>THE FIRST STORIES ARE COMING.</h3>
           <p>We only publish feedback from people who have actually been aboard Solstice. As B-Line trips roll out, genuine guest reviews and catch photos will be added here.</p>
-          <a href="mailto:bradysmith9@icloud.com?subject=B-Line%20guest%20review">Share your trip &rarr;</a>
+          <a href="mailto:blinecharters.com@gmail.com?subject=B-Line%20guest%20review">Share your trip &rarr;</a>
         </div>
       </section>
 

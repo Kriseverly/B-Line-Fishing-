@@ -4,7 +4,7 @@ import { SPEAR_FAQS, SpearFaqJsonLd, BreadcrumbsJsonLd } from "../seo-data";
 export const metadata = {
   alternates: { canonical: "/spearfishing" },
   openGraph: { url: "/spearfishing" },
-  title: "Spearfishing Charters",
+  title: "Spearfishing & Lobster Diving",
   description:
     "Private Southern California spearfishing charters aboard Solstice from Huntington Harbour. Beginner and family dive days, Catalina kelp and reef, and bluewater expeditions.",
 };
@@ -15,21 +15,24 @@ const dives = [
     title: "Beginner & Family Dive Day",
     text: "A relaxed introduction for first-timers, families, and casual divers. We choose protected water and build the day around your group's comfort and ability.",
     meta: "Calm-water focus · All experience levels",
-    trip: "Beginner & Family Dive Day — custom quote",
+    trip: "Beginner & Family spearfishing day — custom quote",
+    price: "$2,750",
   },
   {
     n: "02",
     title: "Catalina Kelp & Reef",
     text: "Explore kelp forests, rocky structure, and island coastline for yellowtail, calico bass, sheephead, and seasonal opportunities.",
     meta: "Island diving · Location based on conditions",
-    trip: "Kelp & Reef spearfishing — custom quote",
+    trip: "Catalina Kelp & Reef spearfishing — custom quote",
+    price: "$3,750",
   },
   {
     n: "03",
     title: "Bluewater Expedition",
     text: "Advanced offshore diving around paddies, banks, and temperature breaks when pelagic fish, visibility, and conditions line up.",
     meta: "Experienced divers · Weather dependent",
-    trip: "Bluewater spearfishing — custom quote",
+    trip: "Bluewater spearfishing expedition — custom quote",
+    price: "$5,000",
   },
 ];
 
@@ -51,7 +54,7 @@ export default function SpearfishingPage() {
   return (
     <main className="spearfishing-page">
       <nav className="subnav spear-nav shell">
-        <Link className="brand" href="/"><span>B-LINE<br/><b>FISHING CHARTERS</b></span></Link>
+        <Link className="brand brand-logo" href="/"><img src="/bline-logo.png" alt="B-Line Charters" /></Link>
         <div>
           <Link href="/">Home</Link>
           <Link href="/#trips">Fishing</Link>
@@ -66,7 +69,7 @@ export default function SpearfishingPage() {
       <section className="spear-page-hero">
         <div className="spear-hero-content shell">
           <p className="eyebrow">BELOW THE SURFACE</p>
-          <h1>PRIVATE <em>SPEARFISHING</em><br/>ADVENTURES.</h1>
+          <h1>PRIVATE <em>SPEARFISHING</em><br/>AND LOBSTER DIVING.</h1><p className="spear-coming-label">Lobster trips coming soon</p>
           <p className="spear-hero-copy">From a first kelp dive to a serious bluewater mission, every private trip is shaped around your group, the conditions, and a safe day on the water.</p>
           <Link className="button primary" href="/?trip=Spearfishing%20expedition%20%E2%80%94%20custom%20quote#book">Plan Your Dive <span>→</span></Link>
           <div className="spear-hero-facts">
@@ -91,14 +94,18 @@ export default function SpearfishingPage() {
               <article>
                 <span>{d.n}</span>
                 <h3>{d.title}</h3>
+                <div className="spear-price"><small>FROM</small><strong>{d.price}</strong></div>
                 <p>{d.text}</p>
                 <small>{d.meta}</small>
                 <b>CHOOSE THIS DIVE <i>→</i></b>
               </article>
             </Link>
           ))}
+          <div className="spear-trip-card spear-coming-soon" aria-label="Lobster Diving — coming soon">
+          <article><span>04</span><h3>Lobster Diving</h3><p>After-dark lobster adventures along Southern California’s rocky coastline and island structure. We’re preparing the program now and will open reservations when everything is ready.</p><small>Night diving · Seasonal · Details coming soon</small><b>COMING SOON</b></article>
         </div>
-        <p className="spear-quote-note"><strong>Custom quote:</strong> Route, hours, and group size determine pricing. Tell us what kind of day you want and we&rsquo;ll build the trip around you.</p>
+        </div>
+        <p className="spear-quote-note"><strong>Starting prices:</strong> Prices are for a private group of up to six and include the captain and normal route fuel. Route, hours, and conditions can change the final total, which we confirm before any deposit.</p>
       </section>
 
       <section className="spear-day">
