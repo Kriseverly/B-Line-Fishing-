@@ -147,6 +147,7 @@ export default function BookingForm() {
         <label htmlFor="trip">Trip</label>
         <select id="trip" name="Trip" required value={trip} onChange={(event) => setTrip(event.target.value)}>
           <option value="" disabled>Choose a trip</option>
+          <option value="Kelp & Reef Fishing">Kelp &amp; Reef Fishing · 4–6 hours · from $2,000</option>
           <option value="Catalina Island — 3/4 Day">Catalina Island — 3/4 Day · from $3,250</option>
           <option value="Catalina Island — Full Day">Catalina Island — Full Day · from $3,750</option>
           <option value="San Clemente Island">San Clemente Island · from $5,500</option>
