@@ -81,6 +81,14 @@ export const TRIPS = [
     description:
       "Private island cruises, island bar hops, Newport dinner runs, and Laguna cove cruises aboard Solstice.",
   },
+  {
+    name: "Kelp & Reef Fishing",
+    duration: "4–6 hours",
+    guests: "Up to 6 guests",
+    startingPrice: 2000,
+    description:
+      "Private rod-and-reel fishing along local kelp beds and rocky reefs from Huntington Harbour. Trips last 4–6 hours and start at $2,000 for up to six guests.",
+  },
 ];
 
 export const FAQS = [
@@ -174,7 +182,8 @@ export function BusinessJsonLd() {
           priceSpecification: {
             "@type": "PriceSpecification",
             priceCurrency: "USD",
-            description: "Quoted per trip",
+            minPrice: t.startingPrice,
+            description: t.startingPrice ? "Starting price for a private group" : "Quoted per trip",
           },
           category: "Charter Boat",
         })),
